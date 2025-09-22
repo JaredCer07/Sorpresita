@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Te amo, Ximena 🌻</title>
+  <style>
+    :root{--bg:#fff7e6;--accent:#f6b91b}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:linear-gradient(180deg,#fffdf7 0%, #fff3d6 50%, #fff1e0 100%);display:flex;align-items:center;justify-content:center}
+
+    /* Card */
+    .wrap{width:100%;max-width:980px;margin:32px;padding:24px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,0.08);background:rgba(255,255,255,0.75);backdrop-filter:blur(4px)}
+
+    /* Lock screen */
+    .lock{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center}
+    .intro{padding:18px}
+    .intro h1{margin:0 0 8px;font-size:28px;color:#3b2a1a}
+    .intro p{margin:0;color:#5a4637}
+
+    .panel{background:#fff;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,0.06);text-align:center}
+    .panel label{display:block;text-align:left;font-weight:600;color:#6b4f2e;margin-bottom:8px}
+    .panel input[type=password]{width:100%;padding:12px;border-radius:8px;border:1px solid #ecd4a3;font-size:16px}
+    .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+    .btn{padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+    .btn.unlock{background:linear-gradient(90deg,var(--accent),#ffcf57);color:#6b3e00}
+    .btn.reset{background:transparent;border:1px solid #edd3a6;color:#6b4f2e}
+
+    /* Hidden gallery */
+    .gallery{display:none;margin-top:18px}
+    .show .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px}
+    .card{background:rgba(255,255,255,0.6);border-radius:14px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:160px}
+
+    .message{display:none;flex-direction:column;align-items:center;gap:6px;margin-top:18px}
+    .show .message{display:flex}
+    .message h2{font-size:28px;margin:0;color:#3b2a1a}
+    .message p{font-size:20px;margin:0;color:#5a4637}
+
+    /* Sunflower SVG styling */\    
+    .sun{width:110px;height:110px}
+    .small{width:72px;height:72px}
+
+    /* Animation */
+    .petal{transform-origin:50% 60%;animation:wobble 5s ease-in-out infinite}
+    .petal:nth-child(1){animation-delay:-0.1s}
+    .petal:nth-child(2){animation-delay:-0.4s}
+    .petal:nth-child(3){animation-delay:-0.7s}
+    @keyframes wobble{0%,100%{transform:rotate(0deg)}50%{transform:rotate(3deg)}}
+
+    /* Responsive */
+    @media(max-width:820px){.lock{grid-template-columns:1fr;}.panel{order:-1}}
+  </style>
+</head>
+<body>
+  <div class="wrap" id="root">
+    <div class="lock" id="lock">
+      <div class="intro">
+        <h1>Un mensaje especial</h1>
+        <p>Introduce la contraseña para ver la sorpresa. ❤️</p>
+        <p style="margin-top:12px;font-size:13px;color:#8a6b51">Pista: la contraseña fue proporcionada por ti :)</p>
+      </div>
+
+      <div class="panel" aria-live="polite">
+        <label for="pwd">Contraseña</label>
+        <input id="pwd" type="password" placeholder="Ingresa la contraseña" autofocus />
+        <div class="btns">
+          <button class="btn reset" id="reset">Borrar</button>
+          <button class="btn unlock" id="go">Abrir</button>
+        </div>
+
+        <div class="gallery" id="gallery">
+          <!-- Grid of small sunflowers -->
+          <div class="card"><svg class="small" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="g1" cx="50%" cy="40%" r="70%">
+                <stop offset="0%" stop-color="#ffd74d"/>
+                <stop offset="100%" stop-color="#f2b02e"/>
+              </radialGradient>
+            </defs>
+            <g transform="translate(100,100)">
+              <circle r="24" fill="#3b2a1a"/>
+              <!-- petals -->
+              <g id="petals">
+                <g class="petal"><ellipse rx="38" ry="16" fill="url(#g1)" transform="rotate(0) translate(60,0)"/></g>
+                <g class="petal"><ellipse rx="38" ry="16" fill="url(#g1)" transform="rotate(30) translate(60,0)"/></g>
+                <g class="petal"><ellipse rx="38" ry="16" fill="url(#g1)" transform="rotate(60) translate(60,0)"/></g>
+                <g class="petal"><ellipse rx="38" ry="16" fill="url(#g1)" transform="rotate(90) translate(60,0)"/></g>
+                <g class="petal"><ellipse rx="38" ry="16" fill="url(#g1)" transform="rotate(120) translate(60,0)"/></g>
+                <g class="petal"><ellipse rx="38" ry="16" fill="url(#g1)" transform="rotate(150) translate(60,0)"/></g>
+                <g class="petal"><ellipse rx="38" ry="16" fill="url(#g1)" transform="rotate(180) translate(60,0)"/></g>
+                <g class="petal"><ellipse rx="38" ry="16" fill="url(#g1)" transform="rotate(210) translate(60,0)"/></g>
+                <g class="petal"><ellipse rx="38" ry="16" fill="url(#g1)" transform="rotate(240) translate(60,0)"/></g>
+                <g class="petal"><ellipse rx="38" ry="16" fill="url(#g1)" transform="rotate(270) translate(60,0)"/></g>
+                <g class="petal"><ellipse rx="38" ry="16" fill="url(#g1)" transform="rotate(300) translate(60,0)"/></g>
+                <g class="petal"><ellipse rx="38" ry="16" fill="url(#g1)" transform="rotate(330) translate(60,0)"/></g>
+              </g>
+            </g>
+          </svg></div>
+
+          <div class="card"><svg class="small" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="100" cy="100" r="24" fill="#3b2a1a"/>
+            <!-- simple petals -->
+            <g transform="translate(100,100)">
+              <g class="petal"><ellipse rx="36" ry="14" fill="#ffd24d" transform="rotate(0) translate(58,0)"/></g>
+              <g class="petal"><ellipse rx="36" ry="14" fill="#ffd24d" transform="rotate(45) translate(58,0)"/></g>
+              <g class="petal"><ellipse rx="36" ry="14" fill="#ffd24d" transform="rotate(90) translate(58,0)"/></g>
+              <g class="petal"><ellipse rx="36" ry="14" fill="#ffd24d" transform="rotate(135) translate(58,0)"/></g>
+              <g class="petal"><ellipse rx="36" ry="14" fill="#ffd24d" transform="rotate(180) translate(58,0)"/></g>
+              <g class="petal"><ellipse rx="36" ry="14" fill="#ffd24d" transform="rotate(225) translate(58,0)"/></g>
+              <g class="petal"><ellipse rx="36" ry="14" fill="#ffd24d" transform="rotate(270) translate(58,0)"/></g>
+              <g class="petal"><ellipse rx="36" ry="14" fill="#ffd24d" transform="rotate(315) translate(58,0)"/></g>
+            </g>
+          </svg></div>
+
+          <div class="card"><svg class="small" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><radialGradient id="g2"><stop offset="0%" stop-color="#ffe07a"/><stop offset="100%" stop-color="#f3a81f"/></radialGradient></defs>
+            <g transform="translate(100,100)">
+              <circle r="26" fill="#362414"/>
+              <g>
+                <g class="petal"><ellipse rx="40" ry="16" fill="url(#g2)" transform="rotate(0) translate(62,0)"/></g>
+                <g class="petal"><ellipse rx="40" ry="16" fill="url(#g2)" transform="rotate(60) translate(62,0)"/></g>
+                <g class="petal"><ellipse rx="40" ry="16" fill="url(#g2)" transform="rotate(120) translate(62,0)"/></g>
+              </g>
+            </g>
+          </svg></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Surprise area (hidden until correct password) -->
+    <div class="message-area" id="surprise">
+      <div class="message">
+        <h2>Te amo mi niña chaparra</h2>
+        <p>Te amo Ximena</p>
+      </div>
+
+      <div class="show" id="bigShow" style="margin-top:18px;display:flex;flex-direction:column;gap:18px;align-items:center">
+        <!-- Big sunflower SVG -->
+        <svg class="sun" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="sunG" cx="45%" cy="40%" r="70%">
+              <stop offset="0%" stop-color="#fff2a8"/>
+              <stop offset="100%" stop-color="#f3a015"/>
+            </radialGradient>
+          </defs>
+          <g transform="translate(150,150)">
+            <circle r="36" fill="#2f1f10"/>
+            <!-- repeated petals rotated -->
+            <g>
+              <g class="petal"><ellipse rx="90" ry="34" fill="url(#sunG)" transform="rotate(0) translate(110,0)"/></g>
+              <g class="petal"><ellipse rx="90" ry="34" fill="url(#sunG)" transform="rotate(30) translate(110,0)"/></g>
+              <g class="petal"><ellipse rx="90" ry="34" fill="url(#sunG)" transform="rotate(60) translate(110,0)"/></g>
+              <g class="petal"><ellipse rx="90" ry="34" fill="url(#sunG)" transform="rotate(90) translate(110,0)"/></g>
+              <g class="petal"><ellipse rx="90" ry="34" fill="url(#sunG)" transform="rotate(120) translate(110,0)"/></g>
+              <g class="petal"><ellipse rx="90" ry="34" fill="url(#sunG)" transform="rotate(150) translate(110,0)"/></g>
+              <g class="petal"><ellipse rx="90" ry="34" fill="url(#sunG)" transform="rotate(180) translate(110,0)"/></g>
+              <g class="petal"><ellipse rx="90" ry="34" fill="url(#sunG)" transform="rotate(210) translate(110,0)"/></g>
+              <g class="petal"><ellipse rx="90" ry="34" fill="url(#sunG)" transform="rotate(240) translate(110,0)"/></g>
+              <g class="petal"><ellipse rx="90" ry="34" fill="url(#sunG)" transform="rotate(270) translate(110,0)"/></g>
+              <g class="petal"><ellipse rx="90" ry="34" fill="url(#sunG)" transform="rotate(300) translate(110,0)"/></g>
+              <g class="petal"><ellipse rx="90" ry="34" fill="url(#sunG)" transform="rotate(330) translate(110,0)"/></g>
+            </g>
+          </g>
+        </svg>
+
+        <div style="display:flex;gap:22px;flex-wrap:wrap;justify-content:center;align-items:center">
+          <svg class="small" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="100" cy="100" r="26" fill="#362414"/><g transform="translate(100,100)"><g class="petal"><ellipse rx="36" ry="14" fill="#ffd24d" transform="rotate(0) translate(58,0)"/></g><g class="petal"><ellipse rx="36" ry="14" fill="#ffd24d" transform="rotate(45) translate(58,0)"/></g><g class="petal"><ellipse rx="36" ry="14" fill="#ffd24d" transform="rotate(90) translate(58,0)"/></g></g></svg>
+          <svg class="small" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="100" cy="100" r="26" fill="#362414"/><g transform="translate(100,100)"><g class="petal"><ellipse rx="36" ry="14" fill="#ffd24d" transform="rotate(0) translate(58,0)"/></g><g class="petal"><ellipse rx="36" ry="14" fill="#ffd24d" transform="rotate(45) translate(58,0)"/></g><g class="petal"><ellipse rx="36" ry="14" fill="#ffd24d" transform="rotate(90) translate(58,0)"/></g></g></svg>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function(){
+      const PASSWORD = 'XimJar07'; // contraseña proporcionada
+      const pwd = document.getElementById('pwd');
+      const go = document.getElementById('go');
+      const reset = document.getElementById('reset');
+      const root = document.getElementById('root');
+      const lock = document.getElementById('lock');
+      const gallery = document.getElementById('gallery');
+      const surprise = document.getElementById('surprise');
+      const bigShow = document.getElementById('bigShow');
+
+      function showSurprise(){
+        // reveal message and big sunflower
+        root.classList.add('reveal');
+        surprise.querySelector('.message').style.display = 'flex';
+        bigShow.style.display = 'flex';
+        // hide the lock panel smoothly
+        lock.style.display = 'none';
+        document.body.style.background = 'linear-gradient(180deg,#fffaf0 0%, #fff1d9 100%)';
+      }
+
+      function shake(el){
+        el.animate([
+          {transform:'translateX(0)'},
+          {transform:'translateX(-8px)'},
+          {transform:'translateX(8px)'},
+          {transform:'translateX(0)'}
+        ],{duration:420,iterations:1});
+      }
+
+      go.addEventListener('click',()=>{
+        const val = pwd.value || '';
+        if(val === PASSWORD){
+          showSurprise();
+        } else {
+          shake(pwd);
+          pwd.value = '';
+          pwd.focus();
+        }
+      });
+
+      pwd.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter') go.click();
+      });
+
+      reset.addEventListener('click', ()=>{pwd.value='';pwd.focus()});
+
+      // small flourish: when focusing input, show little gallery preview
+      pwd.addEventListener('focus', ()=>{gallery.style.display='grid'});
+      pwd.addEventListener('blur', ()=>{setTimeout(()=>gallery.style.display='none',220)});
+
+      // Accessibility: if user already knows the password and wants immediate reveal
+      // (no prompt here) - intentionally left minimal
+    })();
+  </script>
+</body>
+</html>
